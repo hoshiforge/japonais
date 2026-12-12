@@ -60,7 +60,7 @@
       var opts = [cur.r], tries = 0;
       while (opts.length < 4 && tries++ < 300) {
         var o = cur.syl ? makeSyl().r : rnd(pool).r;
-        if (opts.indexOf(o) < 0) opts.push(o);
+        if (opts.indexOf(o) < 0 && cur.alt.indexOf(o) < 0) opts.push(o);
       }
       return shuffle(opts);
     }
