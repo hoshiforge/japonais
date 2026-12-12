@@ -18,6 +18,15 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+self.addEventListener("message", (e) => {
+  if (e.data !== "status" || !e.source) return;
+  caches.open(CACHE).then((c) => c.keys()).then((keys) => {
+    const have = new Set(keys.map((r) => new URL(r.url).pathname));
+    const cached = PRECACHE.filter((u) => have.has(u)).length;
+    e.source.postMessage({ type: "status", cached, total: PRECACHE.length, version: CACHE });
+  });
+});
+
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;

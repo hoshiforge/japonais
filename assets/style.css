@@ -85,3 +85,5 @@ svg.strokes .nums text{font-size:8px;fill:var(--accent);font-family:sans-serif}
 nav .install-btn{margin-left:16px;vertical-align:middle}
 .install{margin-top:36px}
 .install h2{margin-top:0}
+.offline-status{font-size:13px;margin-top:8px}
+.offline-status.ok{color:var(--ok)}
