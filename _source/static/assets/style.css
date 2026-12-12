@@ -87,3 +87,27 @@ nav .install-btn{margin-left:16px;vertical-align:middle}
 .install h2{margin-top:0}
 .offline-status{font-size:13px;margin-top:8px}
 .offline-status.ok{color:var(--ok)}
+/* v2 : interface épurée */
+nav{display:flex;align-items:center;gap:4px}
+nav a{margin:0;padding:6px 10px;border-radius:8px;font-family:var(--jp);font-size:17px}
+nav a:hover{background:var(--bg)}
+nav .install-btn{margin-left:8px}
+@media (max-width:480px){.logo-text{display:none}}
+.facts h1{margin:0 0 12px;font-size:26px}
+.facts .hk{font-size:44px;margin-right:6px;vertical-align:middle}
+.tag{display:inline-block;margin-top:12px;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.exlist{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.exlist li{display:grid;grid-template-columns:minmax(90px,auto) 1fr;gap:2px 16px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.exlist .big2{grid-row:span 2;font-size:26px}
+.exlist .exf{color:var(--fg)}
+.pager{display:grid;grid-template-columns:1fr auto 1fr}
+.pager a:last-child{text-align:right}
+.pager a{font-family:var(--jp);font-size:18px}
+.hero{padding-top:8px}
+.card.go{align-items:center;text-align:center;padding:24px 12px}
+.card.go b{font-size:16px}
+.install{text-align:center;margin-top:24px}
+.kanji-top{margin-top:8px}
+.cards3{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.card.go{padding:18px 10px}
+@media (max-width:480px){svg.strokes{max-width:200px}}

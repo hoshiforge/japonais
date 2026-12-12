@@ -2,7 +2,7 @@
  "name": "Hoshiforge Japonais",
  "short_name": "Hoshi Japonais",
  "lang": "fr",
- "description": "Hiragana, katakana et kanji du JLPT N5 en français : tableaux, fiches et quiz hors connexion.",
+ "description": "Hiragana, katakana et kanji du JLPT en français : tableaux, fiches et quiz hors connexion.",
  "start_url": "/?source=app",
  "scope": "/",
  "display": "standalone",
@@ -28,12 +28,16 @@
  ],
  "shortcuts": [
   {
-   "name": "Quiz hiragana",
-   "url": "/hiragana/#quiz"
+   "name": "Quiz",
+   "url": "/quiz/"
   },
   {
-   "name": "Quiz kanji N5",
-   "url": "/quiz/kanji-n5/"
+   "name": "Kanji N5",
+   "url": "/kanji/n5/"
+  },
+  {
+   "name": "Kanji N4",
+   "url": "/kanji/n4/"
   }
  ]
 }

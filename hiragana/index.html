@@ -2,12 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hiragana : tableau complet et quiz gratuit en français | Hoshiforge Japonais</title>
-<meta name="description" content="Apprenez les hiragana : tableau des 46 caractères avec romaji, dakuten, yōon et un quiz gratuit qui insiste sur vos erreurs.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hiragana : tableau complet et quiz gratuit | Hoshiforge Japonais</title>
+<meta name="description" content="Les hiragana en tableau avec romaji (base, dakuten, yōon) et un quiz gratuit qui revient sur vos erreurs.">
 <link rel="canonical" href="https://hoshiforge-japonais.pages.dev/hiragana/">
-<meta property="og:title" content="Hiragana : tableau complet et quiz gratuit en français | Hoshiforge Japonais">
-<meta property="og:description" content="Apprenez les hiragana : tableau des 46 caractères avec romaji, dakuten, yōon et un quiz gratuit qui insiste sur vos erreurs.">
+<meta property="og:title" content="Hiragana : tableau complet et quiz gratuit | Hoshiforge Japonais">
+<meta property="og:description" content="Les hiragana en tableau avec romaji (base, dakuten, yōon) et un quiz gratuit qui revient sur vos erreurs.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hoshiforge-japonais.pages.dev/hiragana/">
 <meta property="og:locale" content="fr_FR">
@@ -21,47 +21,40 @@
 <meta name="apple-mobile-web-app-title" content="Hoshi Japonais">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="/assets/style.css">
-<script src="/assets/app.js" defer></script>
-<script src="/assets/kana.js" defer></script>
+<script src="/assets/app.js" defer></script><script src="/assets/kana.js" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="logo" href="/"><span class="logo-mark">星</span> Hoshiforge Japonais</a>
-<nav><a href="/hiragana/">Hiragana</a><a href="/katakana/">Katakana</a><a href="/kanji/n5/">Kanji N5</a><a href="/quiz/kanji-n5/">Quiz kanji</a><button type="button" class="btn small install-btn" data-install hidden>Installer l'app</button></nav>
+<a class="logo" href="/"><span class="logo-mark">星</span><span class="logo-text">Hoshi Japonais</span></a>
+<nav><a href="/hiragana/">あ</a><a href="/katakana/">ア</a><a href="/kanji/">漢字</a><a href="/quiz/">Quiz</a><button type="button" class="btn small install-btn" data-install hidden>Installer</button></nav>
 </div></header>
 <main class="wrap">
 
-<h1>Hiragana : tableau complet et quiz</h1>
-<p class="lead">Les 46 hiragana de base, avec leur prononciation en romaji, puis les sons modifiés (dakuten) et les combinaisons (yōon). Testez-vous ensuite avec le quiz : il revient plus souvent sur les caractères que vous ratez.</p>
-<p>Les hiragana servent à écrire les mots japonais sans kanji, les terminaisons des verbes et les particules grammaticales (は, を, に…).</p>
+<h1>Hiragana</h1>
 <div class="quiz card" data-kana-quiz data-script="hiragana" id="quiz">
   <div class="quiz-opts">
-    <label><input type="checkbox" value="base" checked> Base (46)</label>
-    <label><input type="checkbox" value="daku"> Dakuten (25)</label>
-    <label><input type="checkbox" value="yoon"> Yōon (33)</label>
-    <label class="sep"><input type="radio" name="mode-hiragana" value="choice" checked> QCM</label>
+    <label><input type="checkbox" value="base" checked> Base</label>
+    <label><input type="checkbox" value="daku"> Dakuten</label>
+    <label><input type="checkbox" value="yoon"> Yōon</label>
+    <label class="sep"><input type="radio" name="mode-hiragana" value="choice" checked> Choix</label>
     <label><input type="radio" name="mode-hiragana" value="type"> Saisie</label>
   </div>
   <div class="q-char" aria-live="polite"></div>
   <div class="q-answers"></div>
-  <form class="q-type" hidden><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tapez le romaji puis Entrée" aria-label="Réponse en romaji"></form>
+  <form class="q-type" hidden><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="romaji + Entrée" aria-label="Réponse en romaji"></form>
   <p class="q-feedback" aria-live="polite"></p>
   <p class="q-score"></p>
 </div>
-<h2>Les 46 hiragana de base</h2>
+<h2>Les 46 hiragana</h2>
 <table class="kana"><tr><td><span class="kc">あ</span><span class="kr">a</span></td><td><span class="kc">い</span><span class="kr">i</span></td><td><span class="kc">う</span><span class="kr">u</span></td><td><span class="kc">え</span><span class="kr">e</span></td><td><span class="kc">お</span><span class="kr">o</span></td></tr><tr><td><span class="kc">か</span><span class="kr">ka</span></td><td><span class="kc">き</span><span class="kr">ki</span></td><td><span class="kc">く</span><span class="kr">ku</span></td><td><span class="kc">け</span><span class="kr">ke</span></td><td><span class="kc">こ</span><span class="kr">ko</span></td></tr><tr><td><span class="kc">さ</span><span class="kr">sa</span></td><td><span class="kc">し</span><span class="kr">shi</span></td><td><span class="kc">す</span><span class="kr">su</span></td><td><span class="kc">せ</span><span class="kr">se</span></td><td><span class="kc">そ</span><span class="kr">so</span></td></tr><tr><td><span class="kc">た</span><span class="kr">ta</span></td><td><span class="kc">ち</span><span class="kr">chi</span></td><td><span class="kc">つ</span><span class="kr">tsu</span></td><td><span class="kc">て</span><span class="kr">te</span></td><td><span class="kc">と</span><span class="kr">to</span></td></tr><tr><td><span class="kc">な</span><span class="kr">na</span></td><td><span class="kc">に</span><span class="kr">ni</span></td><td><span class="kc">ぬ</span><span class="kr">nu</span></td><td><span class="kc">ね</span><span class="kr">ne</span></td><td><span class="kc">の</span><span class="kr">no</span></td></tr><tr><td><span class="kc">は</span><span class="kr">ha</span></td><td><span class="kc">ひ</span><span class="kr">hi</span></td><td><span class="kc">ふ</span><span class="kr">fu</span></td><td><span class="kc">へ</span><span class="kr">he</span></td><td><span class="kc">ほ</span><span class="kr">ho</span></td></tr><tr><td><span class="kc">ま</span><span class="kr">ma</span></td><td><span class="kc">み</span><span class="kr">mi</span></td><td><span class="kc">む</span><span class="kr">mu</span></td><td><span class="kc">め</span><span class="kr">me</span></td><td><span class="kc">も</span><span class="kr">mo</span></td></tr><tr><td><span class="kc">や</span><span class="kr">ya</span></td><td></td><td><span class="kc">ゆ</span><span class="kr">yu</span></td><td></td><td><span class="kc">よ</span><span class="kr">yo</span></td></tr><tr><td><span class="kc">ら</span><span class="kr">ra</span></td><td><span class="kc">り</span><span class="kr">ri</span></td><td><span class="kc">る</span><span class="kr">ru</span></td><td><span class="kc">れ</span><span class="kr">re</span></td><td><span class="kc">ろ</span><span class="kr">ro</span></td></tr><tr><td><span class="kc">わ</span><span class="kr">wa</span></td><td></td><td></td><td></td><td><span class="kc">を</span><span class="kr">wo</span></td></tr><tr><td><span class="kc">ん</span><span class="kr">n</span></td><td></td><td></td><td></td><td></td></tr></table>
-<h2>Dakuten et handakuten</h2>
-<p>Deux petits traits (゛) ou un petit rond (゜) en haut à droite changent la consonne : k → g, s → z, t → d, h → b ou p.</p>
+<h2>Dakuten</h2>
 <table class="kana"><tr><td><span class="kc">が</span><span class="kr">ga</span></td><td><span class="kc">ぎ</span><span class="kr">gi</span></td><td><span class="kc">ぐ</span><span class="kr">gu</span></td><td><span class="kc">げ</span><span class="kr">ge</span></td><td><span class="kc">ご</span><span class="kr">go</span></td></tr><tr><td><span class="kc">ざ</span><span class="kr">za</span></td><td><span class="kc">じ</span><span class="kr">ji</span></td><td><span class="kc">ず</span><span class="kr">zu</span></td><td><span class="kc">ぜ</span><span class="kr">ze</span></td><td><span class="kc">ぞ</span><span class="kr">zo</span></td></tr><tr><td><span class="kc">だ</span><span class="kr">da</span></td><td><span class="kc">ぢ</span><span class="kr">ji</span></td><td><span class="kc">づ</span><span class="kr">zu</span></td><td><span class="kc">で</span><span class="kr">de</span></td><td><span class="kc">ど</span><span class="kr">do</span></td></tr><tr><td><span class="kc">ば</span><span class="kr">ba</span></td><td><span class="kc">び</span><span class="kr">bi</span></td><td><span class="kc">ぶ</span><span class="kr">bu</span></td><td><span class="kc">べ</span><span class="kr">be</span></td><td><span class="kc">ぼ</span><span class="kr">bo</span></td></tr><tr><td><span class="kc">ぱ</span><span class="kr">pa</span></td><td><span class="kc">ぴ</span><span class="kr">pi</span></td><td><span class="kc">ぷ</span><span class="kr">pu</span></td><td><span class="kc">ぺ</span><span class="kr">pe</span></td><td><span class="kc">ぽ</span><span class="kr">po</span></td></tr></table>
-<h2>Combinaisons (yōon)</h2>
-<p>Un caractère en i suivi d'un petit ya, yu ou yo forme une seule syllabe : き + ゃ = kya.</p>
+<h2>Yōon</h2>
 <table class="kana"><tr><td><span class="kc">きゃ</span><span class="kr">kya</span></td><td><span class="kc">きゅ</span><span class="kr">kyu</span></td><td><span class="kc">きょ</span><span class="kr">kyo</span></td></tr><tr><td><span class="kc">しゃ</span><span class="kr">sha</span></td><td><span class="kc">しゅ</span><span class="kr">shu</span></td><td><span class="kc">しょ</span><span class="kr">sho</span></td></tr><tr><td><span class="kc">ちゃ</span><span class="kr">cha</span></td><td><span class="kc">ちゅ</span><span class="kr">chu</span></td><td><span class="kc">ちょ</span><span class="kr">cho</span></td></tr><tr><td><span class="kc">にゃ</span><span class="kr">nya</span></td><td><span class="kc">にゅ</span><span class="kr">nyu</span></td><td><span class="kc">にょ</span><span class="kr">nyo</span></td></tr><tr><td><span class="kc">ひゃ</span><span class="kr">hya</span></td><td><span class="kc">ひゅ</span><span class="kr">hyu</span></td><td><span class="kc">ひょ</span><span class="kr">hyo</span></td></tr><tr><td><span class="kc">みゃ</span><span class="kr">mya</span></td><td><span class="kc">みゅ</span><span class="kr">myu</span></td><td><span class="kc">みょ</span><span class="kr">myo</span></td></tr><tr><td><span class="kc">りゃ</span><span class="kr">rya</span></td><td><span class="kc">りゅ</span><span class="kr">ryu</span></td><td><span class="kc">りょ</span><span class="kr">ryo</span></td></tr><tr><td><span class="kc">ぎゃ</span><span class="kr">gya</span></td><td><span class="kc">ぎゅ</span><span class="kr">gyu</span></td><td><span class="kc">ぎょ</span><span class="kr">gyo</span></td></tr><tr><td><span class="kc">じゃ</span><span class="kr">ja</span></td><td><span class="kc">じゅ</span><span class="kr">ju</span></td><td><span class="kc">じょ</span><span class="kr">jo</span></td></tr><tr><td><span class="kc">びゃ</span><span class="kr">bya</span></td><td><span class="kc">びゅ</span><span class="kr">byu</span></td><td><span class="kc">びょ</span><span class="kr">byo</span></td></tr><tr><td><span class="kc">ぴゃ</span><span class="kr">pya</span></td><td><span class="kc">ぴゅ</span><span class="kr">pyu</span></td><td><span class="kc">ぴょ</span><span class="kr">pyo</span></td></tr></table>
-<p class="next">Ensuite : <a href="/katakana/">les katakana</a>.</p>
 
 </main>
 <footer class="foot"><div class="wrap">
-<p>Hoshiforge Japonais — des outils gratuits pour apprendre le japonais en français.</p>
-<p>Données : <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" rel="noopener">KANJIDIC2</a> (EDRDG, CC BY-SA 4.0), ordre des traits <a href="https://kanjivg.tagaini.net/" rel="noopener">KanjiVG</a> (Ulrich Apel, CC BY-SA 3.0), niveaux JLPT <a href="https://github.com/davidluzgouveia/kanji-data" rel="noopener">kanji-data</a> (MIT). Les fiches de kanji sont publiées sous CC BY-SA 4.0.</p>
+<p>Données : <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" rel="noopener">KANJIDIC2</a> (CC BY-SA 4.0), <a href="https://kanjivg.tagaini.net/" rel="noopener">KanjiVG</a> (CC BY-SA 3.0), <a href="https://github.com/davidluzgouveia/kanji-data" rel="noopener">kanji-data</a> (MIT). Fiches sous CC BY-SA 4.0.</p>
 <p><a href="/a-propos/">À propos</a> · <a href="/mentions-legales/">Mentions légales</a></p>
 <p id="offline-status" class="offline-status"></p>
 </div></footer>

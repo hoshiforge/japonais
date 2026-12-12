@@ -4,7 +4,7 @@
   if (!root) return;
   var elQ = root.querySelector(".q-char"), elA = root.querySelector(".q-answers"),
       elF = root.querySelector(".q-feedback"), elS = root.querySelector(".q-score");
-  var data = [], cur = null, good = 0, total = 0, streak = 0, locked = false, key = "hf-kanji-n5";
+  var data = [], cur = null, good = 0, total = 0, streak = 0, locked = false, key = root.dataset.key || "hf-kanji";
   var stats = {};
   try { stats = JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { stats = {}; }
   function save() { try { localStorage.setItem(key, JSON.stringify(stats)); } catch (e) {} }
@@ -43,8 +43,8 @@
     var s = stats[cur.k] || [0, 0]; s[ok ? 0 : 1]++; stats[cur.k] = s; save();
     total++; if (ok) { good++; streak++; } else streak = 0;
     elF.innerHTML = "";
-    var t = document.createTextNode((ok ? "Correct : " : "Raté : ") + cur.k + " = " + cur.fr.join(", ") + " · lecture " + cur.r + " (" + cur.rr + ") · ");
-    var a = document.createElement("a"); a.href = "/kanji/" + cur.k + "/"; a.textContent = "voir la fiche";
+    var t = document.createTextNode((ok ? "Correct : " : "Raté : ") + cur.k + " = " + cur.fr.join(", ") + " · " + cur.r + " (" + cur.rr + ") · ");
+    var a = document.createElement("a"); a.href = "/kanji/" + cur.k + "/"; a.textContent = "fiche";
     elF.appendChild(t); elF.appendChild(a);
     elF.className = "q-feedback " + (ok ? "ok" : "ko");
     elA.querySelectorAll("button").forEach(function (b) { if (b.textContent === label(cur, m)) b.classList.add("ok"); });
@@ -56,6 +56,6 @@
     if (!/^[1-4]$/.test(e.key)) return;
     var b = elA.querySelectorAll("button")[+e.key - 1]; if (b) b.click();
   });
-  fetch("/assets/n5.json").then(function (r) { return r.json(); }).then(function (d) { data = d; next(); score(); })
+  fetch(root.dataset.src).then(function (r) { return r.json(); }).then(function (d) { data = d; next(); score(); })
     .catch(function () { elQ.textContent = "Erreur de chargement, rechargez la page."; });
 })();
