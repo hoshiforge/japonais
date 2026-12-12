@@ -15,7 +15,7 @@ BASE = os.environ.get("SITE_URL", "https://hoshiforge-japonais.pages.dev").rstri
 SITE = "Hoshiforge Japonais"
 CONTACT = "hoshiforge.studio+contact@gmail.com"
 TODAY = date.today().isoformat()
-LEVELS = [5, 4]  # niveaux JLPT publiés
+LEVELS = [5, 4, 3]  # niveaux JLPT publiés
 esc = html.escape
 
 # ---------- kana -> romaji ----------
@@ -70,7 +70,13 @@ kdic = {x["literal"]: x for x in json.load(open(os.path.join(DATA, "KANJIS.json"
 FR_OVERRIDE = {"金": ["or", "argent (monnaie)", "métal"], "万": ["dix mille", "myriade"],
                "西": ["ouest"], "東": ["est"], "母": ["mère", "maman"],
                "服": ["vêtement", "habit"], "京": ["capitale"], "員": ["membre", "employé"],
-               "工": ["artisanat", "industrie", "construction"], "姉": ["grande sœur"]}
+               "工": ["artisanat", "industrie", "construction"], "姉": ["grande sœur"],
+               "才": ["génie", "talent", "âge (ans)"], "米": ["riz", "Amérique", "mètre"],
+               "両": ["les deux", "paire"], "合": ["correspondre", "convenir", "joindre"],
+               "働": ["travailler"], "参": ["aller, venir (humble)", "participer"],
+               "積": ["accumuler", "volume", "superficie"], "経": ["passer (temps)", "longitude", "sûtra"],
+               "点": ["point", "note", "allumer"], "頂": ["sommet", "recevoir (humble)"],
+               "葉": ["feuille", "brin"], "歯": ["dent"], "便": ["commodité", "courrier", "vol (avion)"]}
 FR_DROP = re.compile(r"radical|branche terrestre|zodiaque|\d+ h à|°|Turquie|Espagne|\*\*")
 KUN_DROP = {"姉": {"はは"}}
 
@@ -223,7 +229,7 @@ for kata in (False, True):
 # ---------- kanji : hub, listes par niveau, fiches ----------
 cards = "".join(f'<a class="card go" href="/kanji/n{l}/"><span class="kk">N{l}</span><b>{len(KANJI[l])} kanji</b></a>' for l in LEVELS)
 page("/kanji/", f"Kanji du JLPT par niveau, en français | {SITE}",
-     "Les kanji du JLPT N5 et N4 avec sens en français, lectures, ordre des traits animé et quiz.",
+     "Les kanji du JLPT N5, N4 et N3 avec sens en français, lectures, ordre des traits animé et quiz.",
      f'<h1>Kanji</h1><div class="cards3">{cards}</div>')
 
 for lvl in LEVELS:
@@ -326,7 +332,7 @@ body = f"""
 </section>
 """
 page("/", f"Apprendre les hiragana, katakana et kanji en français | {SITE}",
-     "Quiz et tableaux gratuits pour apprendre les hiragana, les katakana et les kanji du JLPT N5 et N4, avec sens en français et ordre des traits.",
+     "Quiz et tableaux gratuits pour apprendre les hiragana, les katakana et les kanji du JLPT N5, N4 et N3, avec sens en français et ordre des traits.",
      body)
 
 # ---------- pages légales ----------
