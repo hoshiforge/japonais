@@ -158,7 +158,7 @@ def page(path, title, desc, body, scripts=(), index=True):
 </main>
 <footer class="foot"><div class="wrap">
 <p>Données : <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" rel="noopener">KANJIDIC2</a> (CC BY-SA 4.0), <a href="https://kanjivg.tagaini.net/" rel="noopener">KanjiVG</a> (CC BY-SA 3.0), <a href="https://github.com/davidluzgouveia/kanji-data" rel="noopener">kanji-data</a> (MIT). Fiches sous CC BY-SA 4.0.</p>
-<p><a href="/a-propos/">À propos</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+<p><a href="/a-propos/">À propos</a> · <a href="/mentions-legales/">Mentions légales</a> · <a href="https://hoshiforge-coreen.pages.dev/">Apprendre le coréen</a></p>
 <p id="offline-status" class="offline-status"></p>
 </div></footer>
 </body>
