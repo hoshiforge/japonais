@@ -359,7 +359,7 @@ page("/a-propos/", f"À propos | {SITE}", "À propos du site.", f"""
 page("/404-tmp/", f"Page introuvable | {SITE}", "Page introuvable.", '<h1>Page introuvable</h1><p><a href="/">Accueil</a></p>', index=False)
 shutil.move(os.path.join(OUT, "404-tmp", "index.html"), os.path.join(OUT, "404.html"))
 os.rmdir(os.path.join(OUT, "404-tmp"))
-open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /_source/\nSitemap: {BASE}/sitemap.xml\n")
+open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nDisallow: /_source/\nDisallow: /coreen/\nSitemap: {BASE}/sitemap.xml\n")
 sm = "".join(f"<url><loc>{esc(BASE + quote(u[len(BASE):]))}</loc><lastmod>{TODAY}</lastmod></url>" for u in URLS)
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(
     f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
@@ -383,7 +383,7 @@ pre = [quote(u[len(BASE):]) for u in URLS] + [
     [f"/assets/n{l}.json" for l in LEVELS]
 h = hashlib.sha1()
 for root, dirs, files in sorted(os.walk(OUT)):
-    dirs[:] = sorted(d for d in dirs if d not in (".git", "_source"))
+    dirs[:] = sorted(d for d in dirs if d not in (".git", "_source", "coreen"))
     for f in sorted(files):
         if f != "sw.js":
             h.update(open(os.path.join(root, f), "rb").read())

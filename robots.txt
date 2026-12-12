@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /_source/
+Disallow: /coreen/
 Sitemap: https://hoshiforge-japonais.pages.dev/sitemap.xml

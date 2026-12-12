@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /_source/
+Sitemap: https://hoshiforge-coreen.pages.dev/sitemap.xml

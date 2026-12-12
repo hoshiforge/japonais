@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz de vocabulaire coréen : lieux et ville | Hoshiforge Coréen</title>
+<meta name="description" content="Quiz gratuit : lieux et ville en coréen. Du coréen vers le français, du français vers le coréen, ou la romanisation.">
+<link rel="canonical" href="https://hoshiforge-coreen.pages.dev/quiz/lieux/">
+<meta property="og:title" content="Quiz de vocabulaire coréen : lieux et ville | Hoshiforge Coréen">
+<meta property="og:description" content="Quiz gratuit : lieux et ville en coréen. Du coréen vers le français, du français vers le coréen, ou la romanisation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hoshiforge-coreen.pages.dev/quiz/lieux/">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1f2a44">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Hoshi Coréen">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script><script src="/assets/vocab-quiz.js" defer></script>
+</head>
+<body class="ko">
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><span class="logo-mark">한</span><span class="logo-text">Hoshi Coréen</span></a>
+<nav><a href="/hangul/">한글</a><a href="/vocabulaire/">Mots</a><a href="/romanisation/">Aa</a><a href="/quiz/">Quiz</a><button type="button" class="btn small install-btn" data-install hidden>Installer</button></nav>
+</div></header>
+<main class="wrap">
+
+<h1>Quiz · Lieux et ville</h1>
+<div class="quiz card" data-kanji-quiz data-src="/assets/v-lieux.json" data-key="hf-ko-lieux" id="quiz">
+  <div class="quiz-opts">
+    <label><input type="radio" name="kmode" value="k2fr" checked> 한 → fr</label>
+    <label><input type="radio" name="kmode" value="fr2k"> fr → 한</label>
+    <label><input type="radio" name="kmode" value="k2r"> Romanisation</label>
+    <select name="serie" aria-label="Série"><option value="all">Tous</option><option value="rev">À revoir</option></select>
+  </div>
+  <div class="q-progress" aria-hidden="true"><i></i></div><p class="q-progress-txt"></p>
+  <div class="q-char" aria-live="polite"></div>
+  <div class="q-answers"></div>
+  <p class="q-feedback" aria-live="polite"></p>
+  <p class="q-score"></p>
+</div>
+<p class="muted"><a href="/vocabulaire/lieux/">Liste des mots</a></p>
+
+</main>
+<footer class="foot"><div class="wrap">
+<p>Hoshiforge Coréen — outils gratuits pour apprendre à lire le coréen, en français.</p>
+<p><a href="/a-propos/">À propos</a> · <a href="/mentions-legales/">Mentions légales</a></p>
+<p id="offline-status" class="offline-status"></p>
+</div></footer>
+</body>
+</html>
