@@ -111,3 +111,12 @@ nav .install-btn{margin-left:8px}
 .cards3{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
 .card.go{padding:18px 10px}
 @media (max-width:480px){svg.strokes{max-width:200px}}
+.q-progress{height:6px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 2px}
+.q-progress i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.q-progress-txt{font-size:13px;color:var(--muted);margin:0 0 4px;text-align:right}
+.quiz-opts select{font:inherit;font-size:15px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font-family:var(--jp);max-width:100%}
+.serie{margin:18px 0}
+.serie-h{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.serie .kgrid{margin:4px 0}
+.kcell.ok{border-color:var(--ok);position:relative}
+.kcell.ok::after{content:"✓";position:absolute;top:4px;right:7px;font-size:12px;color:var(--ok)}

@@ -27,7 +27,8 @@
     var stats = store(key) || {};
     var elQ = root.querySelector(".q-char"), elA = root.querySelector(".q-answers"),
         elF = root.querySelector(".q-feedback"), elS = root.querySelector(".q-score"),
-        form = root.querySelector(".q-type"), input = form.querySelector("input");
+        form = root.querySelector(".q-type"), input = form.querySelector("input"),
+        elBar = root.querySelector(".q-progress i"), elProg = root.querySelector(".q-progress-txt");
     var pool = [], cur = null, good = 0, total = 0, streak = 0, locked = false;
 
     function mode() { var r = root.querySelector('input[type=radio]:checked'); return r ? r.value : "choice"; }
@@ -36,12 +37,17 @@
       root.querySelectorAll(".quiz-opts input[type=checkbox]").forEach(function (cb) { if (cb.checked) pool = pool.concat(parse(SETS[cb.value], kata)); });
       if (!pool.length) { root.querySelector('input[value=base]').checked = true; pool = parse(SETS.base, kata); }
     }
-    function weight(it) { var s = stats[it.c] || [0, 0]; return 1 + 3 * s[1] / (s[0] + s[1] + 1) + (s[0] + s[1] === 0 ? 1 : 0); }
+    function weight(it) { var s = stats[it.c] || [0, 0, 0]; return 1 + 3 * s[1] / (s[0] + s[1] + 1) + (s[0] + s[1] === 0 ? 1 : 0); }
     function pick() {
       var tot = 0, ws = pool.map(function (it) { var w = weight(it); if (cur && it.c === cur.c) w = 0; tot += w; return w; });
       var r = Math.random() * tot;
       for (var i = 0; i < pool.length; i++) { r -= ws[i]; if (r <= 0) return pool[i]; }
       return pool[0];
+    }
+    function progress() {
+      var n = pool.filter(function (it) { var s = stats[it.c]; return s && s[2] >= 3; }).length;
+      elBar.style.width = (pool.length ? 100 * n / pool.length : 0) + "%";
+      elProg.textContent = n + " / " + pool.length + " maîtrisés";
     }
     function score() { elS.textContent = total ? good + " / " + total + " bonnes réponses · série : " + streak : ""; }
     function next() {
@@ -62,20 +68,20 @@
       if (locked) return; locked = true;
       val = (val || "").trim().toLowerCase();
       var ok = val === cur.r || (ALT[cur.r] || []).indexOf(val) >= 0;
-      var s = stats[cur.c] || [0, 0]; s[ok ? 0 : 1]++; stats[cur.c] = s; store(key, stats);
+      var s = stats[cur.c] || [0, 0, 0]; s[ok ? 0 : 1]++; s[2] = ok ? (s[2] || 0) + 1 : 0; stats[cur.c] = s; store(key, stats);
       total++; if (ok) { good++; streak++; } else streak = 0;
       elF.textContent = ok ? "Correct : " + cur.c + " = " + cur.r : "Raté : " + cur.c + " se lit « " + cur.r + " »";
       elF.className = "q-feedback " + (ok ? "ok" : "ko");
       elA.querySelectorAll("button").forEach(function (b) { if (b.textContent === cur.r) b.classList.add("ok"); });
       if (btn && !ok) btn.classList.add("ko");
-      score(); setTimeout(next, ok ? 700 : 1600);
+      score(); progress(); setTimeout(next, ok ? 700 : 1600);
     }
     form.addEventListener("submit", function (e) { e.preventDefault(); answer(input.value); });
-    root.querySelectorAll(".quiz-opts input").forEach(function (i) { i.addEventListener("change", function () { build(); next(); }); });
+    root.querySelectorAll(".quiz-opts input").forEach(function (i) { i.addEventListener("change", function () { build(); progress(); next(); }); });
     document.addEventListener("keydown", function (e) {
       if (mode() !== "choice" || !/^[1-4]$/.test(e.key)) return;
       var b = elA.querySelectorAll("button")[+e.key - 1]; if (b) b.click();
     });
-    build(); next(); score();
+    build(); progress(); next(); score();
   });
 })();

@@ -167,7 +167,7 @@ def page(path, title, desc, body, scripts=(), index=True):
 
 def kgrid(lst):
     return '<div class="kgrid">' + "".join(
-        f'<a class="kcell" href="/kanji/{x["k"]}/"><span class="kk">{x["k"]}</span><span class="km">{esc(x["fr"][0] if x["fr"] else "")}</span></a>'
+        f'<a class="kcell" data-k="{x["k"]}" href="/kanji/{x["k"]}/"><span class="kk">{x["k"]}</span><span class="km">{esc(x["fr"][0] if x["fr"] else "")}</span></a>'
         for x in lst) + "</div>"
 
 # ---------- kana ----------
@@ -202,6 +202,7 @@ for kata in (False, True):
     <label class="sep"><input type="radio" name="mode-{name}" value="choice" checked> Choix</label>
     <label><input type="radio" name="mode-{name}" value="type"> Saisie</label>
   </div>
+  <div class="q-progress" aria-hidden="true"><i></i></div><p class="q-progress-txt"></p>
   <div class="q-char" aria-live="polite"></div>
   <div class="q-answers"></div>
   <form class="q-type" hidden><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="romaji + Entrée" aria-label="Réponse en romaji"></form>
@@ -227,14 +228,18 @@ page("/kanji/", f"Kanji du JLPT par niveau, en français | {SITE}",
 
 for lvl in LEVELS:
     lst = KANJI[lvl]
+    groups = "".join(
+        f'<div class="serie"><div class="serie-h"><span class="muted">{i*10+1}–{min(i*10+10, len(lst))}</span>'
+        f'<a href="/quiz/kanji-n{lvl}/?serie={i}">Quiz →</a></div>{kgrid(lst[i*10:i*10+10])}</div>'
+        for i in range((len(lst) + 9) // 10))
     body = f"""
-<h1>Kanji N{lvl} <span class="muted">· {len(lst)}</span></h1>
+<h1>Kanji N{lvl} <span class="muted">· {len(lst)} <span data-progress-out></span></span></h1>
 <p><a class="btn" href="/quiz/kanji-n{lvl}/">Quiz N{lvl}</a></p>
-{kgrid(lst)}
+<div data-progress-key="hf-kanji-n{lvl}">{groups}</div>
 """
     page(f"/kanji/n{lvl}/", f"Kanji JLPT N{lvl} : les {len(lst)} kanji avec leur sens en français | {SITE}",
          f"Les {len(lst)} kanji du JLPT N{lvl} avec sens en français, lectures on et kun, ordre des traits animé et quiz gratuit.",
-         body)
+         body, scripts=("/assets/progress.js",))
     for i, x in enumerate(lst):
         c = x["k"]
         svg, n = strokes_svg(c)
@@ -290,7 +295,9 @@ for lvl in LEVELS:
     <label><input type="radio" name="kmode" value="k2fr" checked> Kanji → sens</label>
     <label><input type="radio" name="kmode" value="fr2k"> Sens → kanji</label>
     <label><input type="radio" name="kmode" value="k2r"> Lecture</label>
+    <select name="serie" aria-label="Série"><option value="all">Tous</option><option value="rev">À revoir</option></select>
   </div>
+  <div class="q-progress" aria-hidden="true"><i></i></div><p class="q-progress-txt"></p>
   <div class="q-char" aria-live="polite"></div>
   <div class="q-answers"></div>
   <p class="q-feedback" aria-live="polite"></p>
@@ -364,7 +371,7 @@ manifest = {
 }
 json.dump(manifest, open(os.path.join(OUT, "manifest.webmanifest"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 pre = [quote(u[len(BASE):]) for u in URLS] + [
-    "/assets/style.css", "/assets/app.js", "/assets/kana.js", "/assets/kanji-quiz.js", "/assets/strokes.js",
+    "/assets/style.css", "/assets/app.js", "/assets/kana.js", "/assets/kanji-quiz.js", "/assets/strokes.js", "/assets/progress.js",
     "/favicon.svg", "/icons/icon-192.png", "/icons/apple-touch-icon.png", "/manifest.webmanifest"] + \
     [f"/assets/n{l}.json" for l in LEVELS]
 h = hashlib.sha1()
