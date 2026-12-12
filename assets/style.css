@@ -81,3 +81,7 @@ svg.strokes .nums text{font-size:8px;fill:var(--accent);font-family:sans-serif}
 .q-score{text-align:center;color:var(--muted);font-size:14px;margin:0}
 .foot{border-top:1px solid var(--line);color:var(--muted);font-size:14px;padding:20px 0}
 .foot a{color:var(--muted)}
+[hidden]{display:none!important}
+nav .install-btn{margin-left:16px;vertical-align:middle}
+.install{margin-top:36px}
+.install h2{margin-top:0}
