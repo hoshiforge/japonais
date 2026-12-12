@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hoshiforge-japonais.pages.dev/sitemap.xml
